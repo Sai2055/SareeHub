@@ -7,6 +7,12 @@ import ProtectedRoute from "./ProtectedRoute";
 import Products from "../modules/admin/pages/Products";
 import Categories from "../modules/admin/pages/Categories";
 
+import Men from "../modules/user/pages/Men";
+import Women from "../modules/user/pages/Women";
+import Kids from "../modules/user/pages/Kids";
+import Home from "../modules/user/pages/Home";
+import AllProducts from "../modules/user/pages/AllProducts";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -40,7 +46,13 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        {/* <Route index element={<AdminDashboard />} /> */}
+        <Route index element={<Home />} />
+        <Route path="home" element={<Home />} />
+        <Route path="allproducts" element={<AllProducts />} />
+        <Route path="men" element={<Men />} />
+        <Route path="women" element={<Women />} />
+        <Route path="kids" element={<Kids />} />
+        {/* <Route path="search" element={< />} /> */}
       </Route>
     </Routes>
   );

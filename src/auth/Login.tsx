@@ -82,8 +82,6 @@ export default function Login() {
 
   return (
     <>
-      <UserNavBar />
-
       <div className="pt-40 flex items-center justify-center">
         <div className="w-[40%] bg-[#ecede6] p-10 rounded">
           <h2 className="text-2xl font-bold mb-6">Login Details</h2>

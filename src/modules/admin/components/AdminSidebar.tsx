@@ -24,6 +24,7 @@ export default function AdminSidebar() {
     },
   ];
 
+  
   const isActive = (path: string) => location.pathname.startsWith(path);
 
   const handleLogout = async () => {

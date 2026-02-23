@@ -44,28 +44,41 @@ export default function Categories() {
     }
   }
 
-  function handleDeleteCategory() {
-    selectedId.forEach((id) => {
-      axios
-        .delete(
+  async function handleDeleteCategory() {
+    for (const id of selectedId) {
+      try {
+        // Step 1: delete products under category
+        await axios.delete(
+          `https://ohwdqklamwslzrhgkvup.supabase.co/rest/v1/products?category_id=eq.${id}`,
+          {
+            headers: {
+              apikey: Api_key,
+              Authorization: `Bearer ${Api_key}`,
+            },
+          },
+        );
+
+        // Step 2: delete category
+        await axios.delete(
           `https://ohwdqklamwslzrhgkvup.supabase.co/rest/v1/categories?id=eq.${id}`,
           {
             headers: {
               apikey: Api_key,
               Authorization: `Bearer ${Api_key}`,
-              Prefer: "return=minimal",
-              "Content-Type": "application/json",
             },
           },
-        )
-        .then(() => {
-          setProductData((prev) => {
-            const updated = prev.filter((item) => item.id !== id);
-            setFilteredSearch(updated);
-            return updated;
-          });
+        );
+
+        // Step 3: update UI
+        setProductData((prev) => {
+          const updated = prev.filter((item) => item.id !== id);
+          setFilteredSearch(updated);
+          return updated;
         });
-    });
+      } catch (err) {
+        console.log("Delete error:", err.response?.data);
+      }
+    }
   }
 
   function handleSearch(e) {

@@ -3,9 +3,11 @@ import UserNavBar from "../modules/user/components/UserNavBar";
 
 export default function UserLayout() {
   return (
-    <>
+    <div className="flex flex-col">
       <UserNavBar />
-      <Outlet />
-    </>
+      <div>
+        <Outlet />
+      </div>
+    </div>
   );
 }
